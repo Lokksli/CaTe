@@ -48,10 +48,10 @@ def daily_average_temperature():
     end_year =  str(data.get('end_year'))
 
     if not start_year.isnumeric() or not end_year.isnumeric():                                      # Checking if data is correct
-        start_year = "1993"
+        start_year = "1960"
         end_year = "2025"
-    elif (int(start_year) > int(end_year)) or int(start_year) < 1993 or int(end_year) >  2025:
-        start_year = "1993"
+    elif (int(start_year) > int(end_year)) or int(start_year) < 1960 or int(end_year) >  2025:
+        start_year = "1960"
         end_year = "2025"
     else:
         start_year = start_year
@@ -89,11 +89,12 @@ def compare_years():
     daily_average = data.get('daily_average', False)
     mode = 'daily' if daily_average else 'raw'
 
+
     if not start_year.isnumeric() or not end_year.isnumeric():                                      # Checking if data is correct
-        start_year = "1993"
+        start_year = "1960"
         end_year = "2025"
-    elif (int(start_year) > int(end_year)) or int(start_year) < 1993 or int(end_year) >  2025:
-        start_year = "1993"
+    elif (int(start_year) > int(end_year)) or int(start_year) < 1960 or int(end_year) >  2025:
+        start_year = "1960"
         end_year = "2025"
     else:
         start_year = start_year

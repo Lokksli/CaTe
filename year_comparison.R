@@ -22,6 +22,17 @@ temp <- read.csv("uzhorod_temperature.csv") %>%
   ) %>%
   arrange(date)
 
+temp2 <- read.csv("uzhorod_temperature_2.csv") %>%
+  mutate(
+    date = as.POSIXct(date, format = "%Y-%m-%d %H:%M:%S")
+  ) %>%
+  arrange(date)
+
+
+temp <- temp %>%
+  rbind(temp2) %>%
+  arrange(date)
+
 print(range(temp$date))
 
 # Checking if mode is daily

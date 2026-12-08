@@ -5,10 +5,10 @@ import csv
 target_lat = 48.62
 target_lon = 22.30
 
-grbs = pygrib.open("carpathian_data.grib")
+grbs = pygrib.open("test.grib")
 
-temp_file = open("uzhorod_temperature.csv", "w", newline="")
-prec_file = open("uzhorod_prec.csv", "w", newline="")
+temp_file = open("uzhorod_temperature_2.csv", "w", newline="")
+prec_file = open("uzhorod_prec_2.csv", "w", newline="")
 
 temp_writer = csv.writer(temp_file)
 prec_writer = csv.writer(prec_file)
