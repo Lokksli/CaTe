@@ -99,6 +99,7 @@ applyButton.addEventListener('click', async () => {             // Function for 
         container.classList.remove('compare-mode');
         document.getElementById('firstGraph').src = data.url;
         document.getElementById('secondGraph').removeAttribute('src');
+        document.getElementById('thirdGraph').removeAttribute('src');
         highestTempElement.textContent =
             `Highest range temperature: ${data.stats.highest} °C (${data.stats.highest_date})`;
         lowestTempElement.textContent =
@@ -132,6 +133,7 @@ applyButtonComparison.addEventListener('click', async () => {
         container.classList.add('compare-mode');  
         document.getElementById('firstGraph').src = data.url_start_year;
         document.getElementById('secondGraph').src = data.url_end_year;
+        document.getElementById('thirdGraph').src = data.url_overlay_graph;
         highestTempComparisonElement.textContent =
             `Highest range temperature: ${data.stats.highest} °C (${data.stats.highest_date})`;
         lowestTempComparisonElement.textContent =

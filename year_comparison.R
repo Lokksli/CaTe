@@ -9,8 +9,8 @@ library(lubridate)
 # Collecting command line arguments
 args <- commandArgs(trailingOnly = TRUE)
 mode       <- if (length(args) > 0) args[1] else "raw"
-start_date <- if (length(args) > 1) as.numeric(args[2])else NULL
-end_date   <- if (length(args) > 2) as.numeric(args[3]) else NULL
+start_date <- if (length(args) > 1) as.numeric(args[2])else 1960
+end_date   <- if (length(args) > 2) as.numeric(args[3]) else 2025
 
 
 print(paste("Mode:", mode))
@@ -132,23 +132,54 @@ p_end <- ggplot(
 
 # Overlaping grpah
 
-p <- ggplot() +
-  #blue
-  geom_line(data = plot_data_start %>% mutate(date_common = update(date, year = 2000)), aes(x=date_common, y=temperature_c), color = "#2C7FB8", linewidth = 0.4)+
-  #red
-  geom_line(data = plot_data_end %>% mutate(date_common = update(date, year = 2000)), aes(x=date_common, y=temperature_c), color = "#b83a2c", linewidth = 0.4)+
+# Overlay graph: both years on one Jan-Dec axis
+start_label <- as.character(start_date)
+end_label   <- as.character(end_date)
+
+overlay_data <- bind_rows(
+  plot_data_start %>% mutate(year_label = start_label),
+  plot_data_end   %>% mutate(year_label = end_label)
+) %>%
+  mutate(date_common = update(date, year = 2000))   # position only
+
+# months only on the bottom axis (Date in daily mode, POSIXct in raw mode)
+x_scale <- if (mode == "daily") {
+  scale_x_date(date_breaks = "1 month", date_labels = "%b")
+} else {
+  scale_x_datetime(date_breaks = "1 month", date_labels = "%b")
+}
+
+hover_fmt <- if (mode == "daily") "%d %b %Y" else "%d %b %Y %H:%M"
+
+p <- ggplot(
+  overlay_data,
+  aes(
+    x = date_common,
+    y = temperature_c,
+    color = year_label,
+    group = year_label,
+    text = paste0(format(date, hover_fmt), "<br>", round(temperature_c, 2), " °C")
+  )
+) +
+  geom_line(linewidth = 0.4) +
+  scale_color_manual(
+    values = setNames(c("#2C7FB8", "#b83a2c"), c(start_label, end_label))
+  ) +
+  x_scale +
   labs(
-    title = if (mode == "daily") {
-      "Carpathian Daily Average Temperature"
-    } else {
-      "Carpathian Temperature Over Time"
-    },
-    x = "Date",
-    y = "Temperature (°C)"
+    title = if (mode == "daily") "Carpathian Daily Average Temperature" else "Carpathian Temperature Over Time",
+    x = "Month",
+    y = "Temperature (°C)",
+    color = "Year"
   ) +
   theme_minimal()
 
-print(ggplotly(p))
+fig_overlay <- ggplotly(p, tooltip = "text") %>%
+  layout(autosize = TRUE)
+
+print(fig_overlay)
+
+
 
 
 fig_end <- ggplotly(p_end) %>%
@@ -171,6 +202,9 @@ saveWidget(
   "templates/end_year_comp.html",
   selfcontained = FALSE
 )
+saveWidget(fig_overlay, "templates/overlay_comp.html", selfcontained = FALSE)
+
+
 
 raw_start <- temp %>%
   filter(year(date) == start_date)

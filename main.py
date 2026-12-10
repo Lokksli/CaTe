@@ -38,6 +38,14 @@ def end_year_comparison():
 def end_year_comparison_files(filename):
     return send_from_directory('templates/end_year_comp_files', filename)
 
+@app.route('/overlay_comparison')
+def overlay_comparison():
+    return send_from_directory('templates', 'overlay_comp.html')
+
+@app.route('/overlay_comp_files/<path:filename>')
+def overlay_comparison_files(filename):
+    return send_from_directory('templates/overlay_comp_files', filename)
+
 
 
 @app.route('/daily_average_temperature', methods=['POST']) # Changing graphic
@@ -118,6 +126,7 @@ def compare_years():
     return jsonify({
         'url_start_year': '/start_year_comparison',
         'url_end_year': '/end_year_comparison',
+        'url_overlay_graph': '/overlay_comparison',
         'stats': stats
     })
 
