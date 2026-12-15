@@ -151,6 +151,7 @@ applyButtonComparison.addEventListener('click', async () => {
 })
 
 showPredictionBtn.addEventListener('click', async() => {
+    container.classList.remove('compare-mode');
     if(predictionsDailyAverage.checked) {
         document.getElementById('firstGraph').src = '/predictions_average';
     } else {

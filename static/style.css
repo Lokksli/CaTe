@@ -94,7 +94,7 @@ h1 {
 }
 
 .temperature_info_compare {
-    margin-bottom: 20px;
+    margin-bottom: 40px;
 }
 
 .temperature_info_compare p {
@@ -147,4 +147,8 @@ h1 {
 }
 .container.compare-mode iframe {
     height: 600px;
+}
+
+.forecasting-label {
+    display: block;
 }

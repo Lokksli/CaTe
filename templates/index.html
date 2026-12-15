@@ -71,12 +71,13 @@
                 <p id="coldest_month_comparison">Coldest month: </p>
             </div>
 
-
-            <label>
-                <input type="checkbox" id="predictionsDayAverageCheckbox">
-                Show daily average
-            </label>
-            <button id="showPrediction" class="apply_button">Show predictions for 2026</button>
+            <div class="forecasting">
+                <label class="forecasting-label">
+                    <input type="checkbox" id="predictionsDayAverageCheckbox">
+                    Show daily average
+                </label>
+                <button id="showPrediction" class="apply_button">Show predictions for 2026</button>
+            </div>
         </div>
         <div id="graph" class="line">
             <iframe src="/temperature" class="first_graph" id="firstGraph"></iframe>
