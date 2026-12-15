@@ -20,9 +20,12 @@ const hottestMonthComparisonElement = document.getElementById('hottest_month_com
 const coldestMonthComparisonElement = document.getElementById('coldest_month_comparison'); 
 
 
-const applyButtonComparison = document.getElementById('applyButtonComparison')
+const applyButtonComparison = document.getElementById('applyButtonComparison');
 const container = document.querySelector('.container'); 
 const compareDailyAverage = document.getElementById('compareDayAverageCheckbox');
+
+const showPredictionBtn = document.getElementById('showPrediction');
+const predictionsDailyAverage = document.getElementById('predictionsDayAverageCheckbox');
 
 
 
@@ -146,3 +149,13 @@ applyButtonComparison.addEventListener('click', async () => {
 
 
 })
+
+showPredictionBtn.addEventListener('click', async() => {
+    if(predictionsDailyAverage.checked) {
+        document.getElementById('firstGraph').src = '/predictions_average';
+    } else {
+        document.getElementById('firstGraph').src = '/predictions';
+    }
+    
+    
+});

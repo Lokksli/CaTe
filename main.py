@@ -46,6 +46,23 @@ def overlay_comparison():
 def overlay_comparison_files(filename):
     return send_from_directory('templates/overlay_comp_files', filename)
 
+@app.route('/predictions_files/<path:filename>')
+def predictions_files(filename):
+    return send_from_directory('templates/predictions_files', filename)
+
+@app.route('/predictions')
+def predictions():
+    return send_from_directory('templates', 'predictions.html')
+
+@app.route('/predictions_average_files/<path:filename>')
+def predictions_average_files(filename):
+    return send_from_directory('templates/predictions_average_files', filename)
+
+@app.route('/predictions_average')
+def predictions_average():
+    return send_from_directory('templates', 'predictions_average.html')
+
+
 
 
 @app.route('/daily_average_temperature', methods=['POST']) # Changing graphic
@@ -129,8 +146,6 @@ def compare_years():
         'url_overlay_graph': '/overlay_comparison',
         'stats': stats
     })
-
-
 
 
 # hosting a website
